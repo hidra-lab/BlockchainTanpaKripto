@@ -10,3 +10,6 @@ fabric-lab/fabric
 fabric-lab/organizations/
 fabric-lab/data/
 fabric-lab/artefak/
+kontrak/out/
+kontrak/cache/
+kontrak/lib/
