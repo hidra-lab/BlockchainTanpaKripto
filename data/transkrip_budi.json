@@ -1,0 +1,16 @@
+{
+  "nim": "2022014",
+  "nama": "Budi Santoso",
+  "program_studi": "Informatika",
+  "periode": 20251,
+  "mata_kuliah": [
+    {"kode": "IF301", "nama": "Basis Data", "sks": 3, "nilai": "A"},
+    {"kode": "IF302", "nama": "Jaringan Komputer", "sks": 3, "nilai": "AB"},
+    {"kode": "IF303", "nama": "Rekayasa Perangkat Lunak", "sks": 3, "nilai": "B"},
+    {"kode": "IF304", "nama": "Sistem Operasi", "sks": 3, "nilai": "BC"},
+    {"kode": "IF305", "nama": "Keamanan Informasi", "sks": 2, "nilai": "A"},
+    {"kode": "IF306", "nama": "Interaksi Manusia dan Komputer", "sks": 2, "nilai": "B"},
+    {"kode": "IF307", "nama": "Kecerdasan Buatan", "sks": 3, "nilai": "AB"},
+    {"kode": "UM301", "nama": "Kewirausahaan", "sks": 2, "nilai": "A"}
+  ]
+}
