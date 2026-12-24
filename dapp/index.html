@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlockchainTanpaKripto DApp - Verifikasi Ijazah</title>
+  <link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+  <header>
+    <h1>BlockchainTanpaKripto DApp</h1>
+    <p>Penerbitan dan verifikasi ijazah di atas kontrak <code>RegistriIjazahV3</code></p>
+  </header>
+
+  <main>
+    <section id="status">
+      <h2>1. Status jaringan</h2>
+      <dl>
+        <dt>Jaringan</dt><dd id="st-jaringan">memuat…</dd>
+        <dt>Kontrak</dt><dd id="st-kontrak">-</dd>
+        <dt>Jumlah ijazah</dt><dd id="st-jumlah">-</dd>
+        <dt>Pemilik</dt><dd id="st-pemilik">-</dd>
+      </dl>
+    </section>
+
+    <section id="verifikasi">
+      <h2>2. Verifikasi ijazah <span class="label">tanpa dompet</span></h2>
+      <input type="file" id="v-berkas" accept=".json">
+      <button id="v-kirim">Verifikasi</button>
+      <p id="v-hasil" class="pesan"></p>
+      <pre id="v-detail"></pre>
+    </section>
+
+    <section id="dompet">
+      <h2>3. Dompet</h2>
+      <button id="d-tombol">Hubungkan Dompet</button>
+      <dl>
+        <dt>Akun</dt><dd id="d-akun">-</dd>
+        <dt>Peran</dt><dd id="d-peran">-</dd>
+      </dl>
+      <p id="d-pesan" class="pesan"></p>
+    </section>
+
+    <section id="terbitkan">
+      <h2>4. Terbitkan ijazah <span class="label">penerbit</span></h2>
+      <input type="file" id="t-berkas" accept=".json">
+      <button id="t-kirim" disabled>Terbitkan</button>
+      <p id="t-hasil" class="pesan"></p>
+    </section>
+
+    <section id="cabut">
+      <h2>5. Cabut ijazah <span class="label">penerbit asli</span></h2>
+      <input id="c-nomor" placeholder="Nomor ijazah, misalnya UNIV-2026-0002">
+      <input id="c-alasan" placeholder="Alasan pencabutan">
+      <button id="c-kirim" disabled>Cabut</button>
+      <p id="c-hasil" class="pesan"></p>
+    </section>
+
+    <section id="riwayat">
+      <h2>6. Riwayat dari event</h2>
+      <table>
+        <thead><tr><th>Blok</th><th>Peristiwa</th><th>Nomor</th><th>Akun</th><th>Keterangan</th></tr></thead>
+        <tbody id="r-isi"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
