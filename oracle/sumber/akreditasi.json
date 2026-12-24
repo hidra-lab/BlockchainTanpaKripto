@@ -1,0 +1,14 @@
+{
+  "SI-UC": {
+    "perguruan_tinggi": "Universitas Contoh",
+    "program_studi": "Sistem Informasi",
+    "peringkat": "Baik Sekali",
+    "berlaku_sampai": "2029-03-31"
+  },
+  "TI-UC": {
+    "perguruan_tinggi": "Universitas Contoh",
+    "program_studi": "Teknik Informatika",
+    "peringkat": "Unggul",
+    "berlaku_sampai": "2030-08-15"
+  }
+}

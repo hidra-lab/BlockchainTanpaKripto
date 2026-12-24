@@ -19,4 +19,5 @@ fail_on_revert = false
 [lint]
 # Modifier ditulis langsung agar mudah dibaca; nama `pemilik` dipertahankan
 # walau immutable, agar fungsi baca pemilik() sama dengan versi sebelumnya.
-exclude_lints = ["unwrapped-modifier-logic", "screaming-snake-case-immutable"]
+# Bab 16: keccak256 ditulis biasa, bukan assembly, karena keterbacaan lebih penting di buku ini.
+exclude_lints = ["unwrapped-modifier-logic", "screaming-snake-case-immutable", "asm-keccak256"]

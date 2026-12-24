@@ -1,3 +1,4 @@
 cryptography>=42
 flask>=3.0
 requests>=2.31
+reportlab>=4
