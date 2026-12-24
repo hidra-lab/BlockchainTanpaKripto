@@ -1,0 +1,12 @@
+{
+ "nama": "Sertifikat magang lintas kampus dan industri",
+ "masalah": "Sertifikat magang diterbitkan banyak kampus dan perusahaan; pemberi kerja sulit memeriksa keasliannya, dan tidak ada satu pihak yang dipercaya semua anggota untuk mengelola basis data bersama.",
+ "kecocokan": {"simpan_state": true, "banyak_penulis": true, "ada_ttp_online": false,
+               "penulis_dikenal": true, "penulis_dipercaya": false, "verifikasi_publik": true},
+ "nilai": {
+  "rancangan": {"data pribadi bisa disimpan di luar rantai": 5, "sistem kampus yang ada bisa dihubungkan": 3},
+  "adopsi": {"mitra bersedia menjalankan node": 4, "ada SDM untuk mengoperasikan": 3, "aturan mendukung": 4},
+  "ekonomi": {"biaya sebanding dengan manfaat": 4, "ada anggaran pemeliharaan 3 tahun": 3},
+  "nilai_bisnis": {"masalah nyata dan sering terjadi": 5, "keberhasilan bisa diukur": 4}
+ }
+}

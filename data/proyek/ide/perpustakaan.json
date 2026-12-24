@@ -1,0 +1,12 @@
+{
+ "nama": "Peminjaman buku perpustakaan satu kampus",
+ "masalah": "Catatan peminjaman sering terlambat diperbarui dan denda sulit dilacak.",
+ "kecocokan": {"simpan_state": true, "banyak_penulis": false, "ada_ttp_online": true,
+               "penulis_dikenal": true, "penulis_dipercaya": true, "verifikasi_publik": false},
+ "nilai": {
+  "rancangan": {"data pribadi bisa disimpan di luar rantai": 3, "sistem kampus yang ada bisa dihubungkan": 4},
+  "adopsi": {"mitra bersedia menjalankan node": 1, "ada SDM untuk mengoperasikan": 2, "aturan mendukung": 3},
+  "ekonomi": {"biaya sebanding dengan manfaat": 1, "ada anggaran pemeliharaan 3 tahun": 2},
+  "nilai_bisnis": {"masalah nyata dan sering terjadi": 4, "keberhasilan bisa diukur": 4}
+ }
+}

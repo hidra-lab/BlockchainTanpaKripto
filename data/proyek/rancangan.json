@@ -1,0 +1,39 @@
+{
+ "nama": "Konsorsium sertifikat magang",
+ "jaringan": {"jenis": "berizin (Besu, QBFT)", "validator": ["Kampus A", "Kampus B", "Kementerian"],
+              "batas_gas": 30000000, "waktu_blok_detik": 2},
+ "beban": {"transaksi_puncak_per_hari": 20000, "gas_per_transaksi": 50000},
+ "peran": [
+  {"nama": "Penerbit (kampus, industri)", "pegang_kunci": true, "pemulihan_kunci": "multisig institusi + Shamir (Bab 22)"},
+  {"nama": "Anggota konsorsium", "pegang_kunci": true, "pemulihan_kunci": "usulan ganti kunci lewat tata kelola"},
+  {"nama": "Pemberi kerja (pemeriksa)", "pegang_kunci": false},
+  {"nama": "Mahasiswa", "pegang_kunci": false}
+ ],
+ "komponen": [
+  {"nama": "Portal penerbit", "letak": "luar", "pemilik": "setiap penerbit"},
+  {"nama": "Basis data sertifikat", "letak": "luar", "pemilik": "setiap penerbit"},
+  {"nama": "Layanan verifikasi", "letak": "luar", "pemilik": "Kementerian"},
+  {"nama": "Pemantau node", "letak": "luar", "pemilik": "Kampus A"},
+  {"nama": "KonsorsiumTataKelola", "letak": "rantai", "pemeliharaan": "migrasi lewat usulan", "pemilik": "konsorsium"},
+  {"nama": "RegistriPenerbit", "letak": "rantai", "pemeliharaan": "versi baru lewat usulan", "pemilik": "konsorsium"}
+ ],
+ "data": [
+  {"nama": "nama, NIM, nilai magang", "pribadi": true, "letak": "luar"},
+  {"nama": "sidik sertifikat", "pribadi": true, "letak": "rantai", "bentuk": "sidik bergaram"},
+  {"nama": "alamat penerbit", "pribadi": false, "letak": "rantai", "bentuk": "asli"}
+ ],
+ "sumber_luar": [
+  {"nama": "status akreditasi mitra industri", "sumber": ["Kementerian", "asosiasi industri"]}
+ ],
+ "alur": [
+  ["Penerbit (kampus, industri)", "Portal penerbit", "isi data magang"],
+  ["Portal penerbit", "Basis data sertifikat", "simpan data + garam"],
+  ["Portal penerbit", "RegistriPenerbit", "catat sidik"],
+  ["Anggota konsorsium", "KonsorsiumTataKelola", "usul dan pilih"],
+  ["KonsorsiumTataKelola", "RegistriPenerbit", "tambah/cabut penerbit"],
+  ["Mahasiswa", "Pemberi kerja (pemeriksa)", "berikan sertifikat + garam"],
+  ["Pemberi kerja (pemeriksa)", "Layanan verifikasi", "periksa"],
+  ["Layanan verifikasi", "RegistriPenerbit", "baca sidik"],
+  ["Pemantau node", "KonsorsiumTataKelola", "periksa kesehatan"]
+ ]
+}

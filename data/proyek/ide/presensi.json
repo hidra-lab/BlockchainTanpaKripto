@@ -1,0 +1,12 @@
+{
+ "nama": "Presensi kuliah di blockchain berizin antarkampus",
+ "masalah": "Titip absen sulit dibuktikan; beberapa kampus ingin berbagi data kehadiran mahasiswa pertukaran.",
+ "kecocokan": {"simpan_state": true, "banyak_penulis": true, "ada_ttp_online": false,
+               "penulis_dikenal": true, "penulis_dipercaya": false, "verifikasi_publik": false},
+ "nilai": {
+  "rancangan": {"data pribadi bisa disimpan di luar rantai": 2, "sistem kampus yang ada bisa dihubungkan": 3},
+  "adopsi": {"mitra bersedia menjalankan node": 3, "ada SDM untuk mengoperasikan": 2, "aturan mendukung": 2},
+  "ekonomi": {"biaya sebanding dengan manfaat": 2, "ada anggaran pemeliharaan 3 tahun": 2},
+  "nilai_bisnis": {"masalah nyata dan sering terjadi": 4, "keberhasilan bisa diukur": 3}
+ }
+}
