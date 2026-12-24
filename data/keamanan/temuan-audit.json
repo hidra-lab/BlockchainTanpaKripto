@@ -1,0 +1,34 @@
+[
+  {
+    "id": "V-01",
+    "keparahan": "Tinggi",
+    "kontrak": "VoucherPelatihan.sol",
+    "judul": "Reentrancy pada klaim(): status sudahKlaim dicatat setelah panggilan eksternal (SWC-107)",
+    "rekomendasi": "Urutan checks-effects-interactions dan kunci reentrancy",
+    "status": "Diperbaiki di VoucherPelatihanAman.sol"
+  },
+  {
+    "id": "M-01",
+    "keparahan": "Sedang",
+    "kontrak": "MultisigInstitusi.sol",
+    "judul": "Persetujuan dari kunci yang sudah diganti tetap dihitung pada usulan yang belum dijalankan",
+    "rekomendasi": "Hitung ulang persetujuan dari penandatangan aktif saat jalankan()",
+    "status": "Terbuka"
+  },
+  {
+    "id": "M-02",
+    "keparahan": "Rendah",
+    "kontrak": "MultisigInstitusi.sol",
+    "judul": "Usulan tidak punya batas waktu, sehingga usulan lama bisa dijalankan bertahun-tahun kemudian",
+    "rekomendasi": "Tambahkan tenggat pada setiap usulan",
+    "status": "Terbuka"
+  },
+  {
+    "id": "S-01",
+    "keparahan": "Informasi",
+    "kontrak": "Survei.sol",
+    "judul": "Mode pendaftaran terbuka rentan serangan Sybil",
+    "rekomendasi": "Pakai mode tertutup untuk keputusan yang berdampak",
+    "status": "Diterima sebagai risiko yang dipahami"
+  }
+]
