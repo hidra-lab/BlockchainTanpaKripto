@@ -1,0 +1,9 @@
+{
+  "jenis": "kunjungan rawat jalan",
+  "pasien": "Ani (contoh fiktif)",
+  "tanggal": "2026-10-05",
+  "keluhan": "demam dua hari, batuk",
+  "diagnosis": "ISPA (J06.9)",
+  "terapi": "parasetamol 500 mg 3x1, istirahat",
+  "pemeriksa": "dr. Contoh, Puskesmas Sehat Contoh"
+}

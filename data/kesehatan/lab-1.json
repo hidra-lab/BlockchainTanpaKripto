@@ -1,0 +1,10 @@
+{
+  "jenis": "hasil laboratorium",
+  "pasien": "Ani (contoh fiktif)",
+  "tanggal": "2026-10-06",
+  "pemeriksaan": "darah lengkap",
+  "hemoglobin": "12,8 g/dL",
+  "leukosit": "9.200 /uL",
+  "trombosit": "245.000 /uL",
+  "pemeriksa": "Laboratorium Klinik Contoh"
+}
