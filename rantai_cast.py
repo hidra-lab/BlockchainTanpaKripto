@@ -15,7 +15,10 @@ KUNCI_ANVIL = {
     3: "0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6",  # node oracle A
     4: "0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a",  # node oracle B
     5: "0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba",  # node oracle C
-    6: "0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e",  # kampus kedua (Bab 18)
+    6: "0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e",  # kampus kedua (Bab 18), pengolah kopi (Bab 19)
+    7: "0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356",  # distributor kopi (Bab 19)
+    8: "0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97",  # sensor IoT di truk (Bab 19)
+    9: "0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6",  # kafe pengecer (Bab 19)
 }
 
 
