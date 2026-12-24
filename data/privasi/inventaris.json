@@ -1,0 +1,35 @@
+{
+  "Ijazah digital (Bab 18)": {
+    "jaringan": "berizin",
+    "tujuan": "verifikasi keaslian ijazah oleh pemberi kerja",
+    "data": [
+      {"nama": "nomor, nama, NIM, program studi, predikat", "jenis": "umum", "di_rantai": "tidak", "bentuk": "asli"},
+      {"nama": "sidik jari ijazah", "jenis": "umum", "di_rantai": "ya", "bentuk": "sidik bergaram"},
+      {"nama": "alamat penerbit", "jenis": "bukan pribadi", "di_rantai": "ya", "bentuk": "alamat"}
+    ]
+  },
+  "Rekam medis (Bab 20)": {
+    "jaringan": "berizin",
+    "tujuan": "berbagi rekam medis antarfaskes atas izin pasien",
+    "data": [
+      {"nama": "isi rekam medis", "jenis": "spesifik", "di_rantai": "tidak", "bentuk": "terenkripsi"},
+      {"nama": "sidik jari rekam", "jenis": "spesifik", "di_rantai": "ya", "bentuk": "sidik bergaram"},
+      {"nama": "alamat pasien dan jejak akses", "jenis": "spesifik", "di_rantai": "ya", "bentuk": "alamat"}
+    ]
+  },
+  "Survei kampus (Bab 22)": {
+    "jaringan": "publik",
+    "tujuan": "mengumpulkan pendapat mahasiswa",
+    "data": [
+      {"nama": "alamat responden dan pilihannya", "jenis": "umum", "di_rantai": "ya", "bentuk": "alamat"}
+    ]
+  },
+  "Catatan nilai naif (Bab 23)": {
+    "jaringan": "publik",
+    "tujuan": "mencatat IPK mahasiswa",
+    "data": [
+      {"nama": "NIM, nama, IPK", "jenis": "umum", "di_rantai": "ya", "bentuk": "asli"},
+      {"nama": "sidik jari NIM", "jenis": "umum", "di_rantai": "ya", "bentuk": "sidik tanpa garam"}
+    ]
+  }
+}
