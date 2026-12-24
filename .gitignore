@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+data/blok_bab6.json
+data/rantai_bab7.json
+data/*.pem
+data/rantai_penyerang*.json
+fabric-lab/fabric
+fabric-lab/organizations/
+fabric-lab/data/
+fabric-lab/artefak/

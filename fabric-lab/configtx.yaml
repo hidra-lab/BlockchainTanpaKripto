@@ -1,0 +1,98 @@
+# Bab 12 - Aturan kanal "ijazah" (dibaca oleh configtxgen)
+Organizations:
+  - &Konsorsium
+    Name: KonsorsiumMSP
+    ID: KonsorsiumMSP
+    MSPDir: organizations/ordererOrganizations/konsorsium.contoh/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('KonsorsiumMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('KonsorsiumMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('KonsorsiumMSP.admin')"}
+    OrdererEndpoints: ["127.0.0.1:7050"]
+  - &UnivA
+    Name: UnivAMSP
+    ID: UnivAMSP
+    MSPDir: organizations/peerOrganizations/univa.contoh/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('UnivAMSP.admin', 'UnivAMSP.peer', 'UnivAMSP.client')"}
+      Writers: {Type: Signature, Rule: "OR('UnivAMSP.admin', 'UnivAMSP.client')"}
+      Admins: {Type: Signature, Rule: "OR('UnivAMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('UnivAMSP.peer')"}
+  - &UnivB
+    Name: UnivBMSP
+    ID: UnivBMSP
+    MSPDir: organizations/peerOrganizations/univb.contoh/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('UnivBMSP.admin', 'UnivBMSP.peer', 'UnivBMSP.client')"}
+      Writers: {Type: Signature, Rule: "OR('UnivBMSP.admin', 'UnivBMSP.client')"}
+      Admins: {Type: Signature, Rule: "OR('UnivBMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('UnivBMSP.peer')"}
+  - &UnivC
+    Name: UnivCMSP
+    ID: UnivCMSP
+    MSPDir: organizations/peerOrganizations/univc.contoh/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('UnivCMSP.admin', 'UnivCMSP.peer', 'UnivCMSP.client')"}
+      Writers: {Type: Signature, Rule: "OR('UnivCMSP.admin', 'UnivCMSP.client')"}
+      Admins: {Type: Signature, Rule: "OR('UnivCMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('UnivCMSP.peer')"}
+  - &UnivD                                  # calon anggota, belum masuk profil kanal
+    Name: UnivDMSP
+    ID: UnivDMSP
+    MSPDir: organizations/peerOrganizations/univd.contoh/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('UnivDMSP.admin', 'UnivDMSP.peer', 'UnivDMSP.client')"}
+      Writers: {Type: Signature, Rule: "OR('UnivDMSP.admin', 'UnivDMSP.client')"}
+      Admins: {Type: Signature, Rule: "OR('UnivDMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('UnivDMSP.peer')"}
+
+Capabilities:
+  Channel: &ChannelCapabilities {V3_0: true}
+  Orderer: &OrdererCapabilities {V2_0: true}
+  Application: &ApplicationCapabilities {V2_5: true}
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins: {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+    LifecycleEndorsement: {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+    Endorsement: {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+  Capabilities: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  EtcdRaft:
+    Consenters:
+      - Host: 127.0.0.1
+        Port: 7050
+        ClientTLSCert: organizations/ordererOrganizations/konsorsium.contoh/orderers/orderer.konsorsium.contoh/tls/server.crt
+        ServerTLSCert: organizations/ordererOrganizations/konsorsium.contoh/orderers/orderer.konsorsium.contoh/tls/server.crt
+  BatchTimeout: 2s
+  BatchSize: {MaxMessageCount: 10, AbsoluteMaxBytes: 99 MB, PreferredMaxBytes: 512 KB}
+  Organizations:
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins: {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+    BlockValidation: {Type: ImplicitMeta, Rule: "ANY Writers"}
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+    Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+    Admins: {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+  Capabilities: *ChannelCapabilities
+
+Profiles:
+  KanalIjazah:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations: [*Konsorsium]
+      Capabilities: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations: [*UnivA, *UnivB, *UnivC]
+      Capabilities: *ApplicationCapabilities

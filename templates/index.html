@@ -1,0 +1,18 @@
+{% extends "dasar.html" %}
+{% block isi %}
+  <div class="status {{ 'ok' if valid else 'rusak' }}">
+    {{ 'Rantai valid' if valid else 'Rantai TIDAK valid: ' ~ pesan }} &middot; {{ chain|length }} blok
+  </div>
+  <table>
+    <tr><th>#</th><th>Tanggal (UTC)</th><th>Transaksi</th><th>Hash</th><th>Hash sebelumnya</th></tr>
+    {% for b in chain %}
+    <tr class="{{ 'blok-rusak' if b.index in rusak }}">
+      <td><a href="{{ url_for('detail_blok', index=b.index) }}">#{{ b.index }}</a></td>
+      <td>{{ b.timestamp|tanggal }}</td>
+      <td>{{ b.data.get('transaksi', [])|length }}</td>
+      <td><code>{{ b.hash[:16] }}...</code></td>
+      <td><code>{{ b.previous_hash[:16] }}...</code></td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

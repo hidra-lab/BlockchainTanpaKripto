@@ -1,0 +1,32 @@
+[
+  {
+    "nomor": "UNIV-2026-0001",
+    "nim": "2021001",
+    "nama": "Andi Pratama",
+    "program_studi": "Sistem Informasi",
+    "jenis": "Ijazah",
+    "predikat": "Cumlaude",
+    "tanggal_terbit": "2026-09-15",
+    "penerbit": "Universitas Contoh"
+  },
+  {
+    "nomor": "UNIV-2026-0002",
+    "nim": "2021002",
+    "nama": "Sari Wulandari",
+    "program_studi": "Teknik Informatika",
+    "jenis": "Ijazah",
+    "predikat": "Sangat Memuaskan",
+    "tanggal_terbit": "2026-09-15",
+    "penerbit": "Universitas Contoh"
+  },
+  {
+    "nomor": "LSP-2026-0107",
+    "nim": "2021001",
+    "nama": "Andi Pratama",
+    "program_studi": "Sistem Informasi",
+    "jenis": "Sertifikat Kompetensi",
+    "predikat": "Kompeten",
+    "tanggal_terbit": "2026-10-01",
+    "penerbit": "LSP Universitas Contoh"
+  }
+]

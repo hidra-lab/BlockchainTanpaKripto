@@ -1,0 +1,34 @@
+# Bab 12 - Identitas anggota konsorsium ijazah dan calon anggota UnivD (dibaca oleh cryptogen)
+OrdererOrgs:
+  - Name: Konsorsium
+    Domain: konsorsium.contoh
+    EnableNodeOUs: true
+    CA: {Country: ID, Province: DKI Jakarta, Locality: Jakarta}
+    Specs:
+      - Hostname: orderer
+        SANS: [localhost, 127.0.0.1]
+PeerOrgs:
+  - Name: UnivA
+    Domain: univa.contoh
+    EnableNodeOUs: true
+    CA: {Country: ID, Province: DKI Jakarta, Locality: Jakarta}
+    Template: {Count: 1, SANS: [localhost, 127.0.0.1]}
+    Users: {Count: 1}
+  - Name: UnivB
+    Domain: univb.contoh
+    EnableNodeOUs: true
+    CA: {Country: ID, Province: DKI Jakarta, Locality: Jakarta}
+    Template: {Count: 1, SANS: [localhost, 127.0.0.1]}
+    Users: {Count: 1}
+  - Name: UnivC
+    Domain: univc.contoh
+    EnableNodeOUs: true
+    CA: {Country: ID, Province: DKI Jakarta, Locality: Jakarta}
+    Template: {Count: 1, SANS: [localhost, 127.0.0.1]}
+    Users: {Count: 1}
+  - Name: UnivD
+    Domain: univd.contoh
+    EnableNodeOUs: true
+    CA: {Country: ID, Province: DKI Jakarta, Locality: Jakarta}
+    Template: {Count: 1, SANS: [localhost, 127.0.0.1]}
+    Users: {Count: 1}

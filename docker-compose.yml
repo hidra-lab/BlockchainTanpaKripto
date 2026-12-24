@@ -1,0 +1,17 @@
+# Bab 11 - Jaringan tiga node BlockchainTanpaKripto
+services:
+  node-a:
+    build: .
+    command: ["python", "node.py", "--host", "0.0.0.0", "--port", "5000",
+              "--peers", "http://node-b:5000", "http://node-c:5000"]
+    ports: ["5001:5000"]
+  node-b:
+    build: .
+    command: ["python", "node.py", "--host", "0.0.0.0", "--port", "5000",
+              "--peers", "http://node-a:5000", "http://node-c:5000"]
+    ports: ["5002:5000"]
+  node-c:
+    build: .
+    command: ["python", "node.py", "--host", "0.0.0.0", "--port", "5000",
+              "--peers", "http://node-a:5000", "http://node-b:5000"]
+    ports: ["5003:5000"]

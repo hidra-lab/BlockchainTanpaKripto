@@ -1,0 +1,19 @@
+{% extends "dasar.html" %}
+{% block isi %}
+  <h2>Hasil pencarian "{{ q }}"</h2>
+  {% if hasil %}
+  <table>
+    <tr><th>Blok</th><th>Nomor</th><th>NIM</th><th>Uraian</th></tr>
+    {% for blok, t in hasil %}
+    <tr>
+      <td><a href="{{ url_for('detail_blok', index=blok.index) }}">#{{ blok.index }}</a></td>
+      <td><a href="{{ url_for('riwayat', nomor=t.nomor) }}">{{ t.nomor }}</a></td>
+      <td>{{ t.nim }}</td>
+      <td>{{ uraian(t) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Tidak ada blok atau catatan yang cocok.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "dasar.html" %}
+{% block judul %}Blok #{{ blok.index }} - BlockchainTanpaKripto Explorer{% endblock %}
+{% block isi %}
+  <h2>Blok #{{ blok.index }}</h2>
+  {% if rusak %}<div class="status rusak">Blok ini rusak: hash atau tautannya tidak cocok</div>{% endif %}
+  <table>
+    <tr><th>Tanggal (UTC)</th><td>{{ blok.timestamp|tanggal }} <span class="kecil">(timestamp {{ blok.timestamp }})</span></td></tr>
+    <tr><th>Hash</th><td><code>{{ blok.hash }}</code></td></tr>
+    <tr><th>Hash sebelumnya</th><td><code>{{ blok.previous_hash }}</code></td></tr>
+    <tr><th>Nonce</th><td>{{ blok.nonce }}</td></tr>
+  </table>
+  <h3>Transaksi</h3>
+  <table>
+    <tr><th>Nomor</th><th>NIM</th><th>Uraian</th></tr>
+    {% for t in blok.data.get('transaksi', []) %}
+    <tr>
+      <td><a href="{{ url_for('riwayat', nomor=t.nomor) }}">{{ t.nomor }}</a></td>
+      <td>{{ t.nim }}</td>
+      <td>{{ uraian(t) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="kecil">Tidak ada transaksi. Isi blok: {{ blok.data }}</td></tr>
+    {% endfor %}
+  </table>
+  <div class="navigasi">
+    <span>{% if blok.index > 0 %}<a href="{{ url_for('detail_blok', index=blok.index - 1) }}">&larr; Blok #{{ blok.index - 1 }}</a>{% endif %}</span>
+    <span>{% if blok.index + 1 < jumlah %}<a href="{{ url_for('detail_blok', index=blok.index + 1) }}">Blok #{{ blok.index + 1 }} &rarr;</a>{% endif %}</span>
+  </div>
+  <details><summary>Data mentah (JSON)</summary><pre>{{ mentah }}</pre></details>
+{% endblock %}

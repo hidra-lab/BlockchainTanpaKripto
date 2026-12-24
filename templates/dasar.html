@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}BlockchainTanpaKripto Explorer{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1f2328; }
+    header { background: #1f3a5f; color: #fff; padding: 14px 24px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; }
+    header form { margin-left: auto; display: flex; gap: 6px; }
+    header input { padding: 6px 10px; width: 280px; border: 0; border-radius: 6px; }
+    header button { padding: 6px 12px; border: 0; border-radius: 6px; background: #4c8bd6; color: #fff; cursor: pointer; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .status { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
+    .ok { background: #e3f4e6; color: #1d6b2f; }
+    .rusak { background: #fde7e7; color: #a11d1d; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; vertical-align: top; }
+    th { background: #eef1f5; }
+    tr.blok-rusak td { background: #fff1f1; }
+    code, pre { font-family: ui-monospace, monospace; font-size: 13px; }
+    pre { background: #fff; padding: 12px; border-radius: 8px; overflow-x: auto; }
+    a { color: #1f5fa8; }
+    .navigasi { display: flex; justify-content: space-between; margin: 12px 0; }
+    ol.lini { list-style: none; padding-left: 0; border-left: 3px solid #4c8bd6; }
+    ol.lini li { margin: 0 0 16px 0; padding-left: 16px; position: relative; }
+    ol.lini li::before { content: ""; position: absolute; left: -9px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #4c8bd6; }
+    .kecil { color: #57606a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('beranda') }}">BlockchainTanpaKripto Explorer</a>
+    <form action="{{ url_for('cari') }}">
+      <input name="q" placeholder="index, hash, nomor, NIM, atau nama" value="{{ q or '' }}">
+      <button>Cari</button>
+    </form>
+  </header>
+  <main>{% block isi %}{% endblock %}</main>
+</body>
+</html>
