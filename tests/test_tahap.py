@@ -1,4 +1,4 @@
-"""Memastikan kode per tahap (tahap/bab06, tahap/bab07) sama hasilnya dengan versi terakhir."""
+"""Memastikan kode per tahap (tahap/bab06 sampai bab09) sama hasilnya dengan versi terakhir."""
 import re
 import shutil
 import subprocess
@@ -16,25 +16,39 @@ def jalankan(folder, skrip):
 
 
 class TestTahap(unittest.TestCase):
-    def cek(self, tahap, skrip, uji):
+    def cek(self, tahap, skrip, uji, tambahan=()):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             shutil.copytree(ROOT / "tahap" / tahap / "blockchaintanpakripto", d / "blockchaintanpakripto")
-            shutil.copytree(ROOT / "data", d / "data", ignore=shutil.ignore_patterns("*.json"), dirs_exist_ok=True)
+            (d / "data").mkdir()
             shutil.copy(ROOT / "data" / "sertifikat_contoh.json", d / "data")
-            shutil.copy(ROOT / skrip, d)
+            for f in tambahan:
+                (shutil.copytree if (ROOT / f).is_dir() else shutil.copy)(ROOT / f, d / f)
             (d / "tests").mkdir()
             (d / "tests" / "__init__.py").write_text("")
-            shutil.copy(ROOT / "tests" / uji, d / "tests")
-            self.assertEqual(jalankan(d, skrip), jalankan(ROOT, skrip))
-            r = subprocess.run([sys.executable, "-m", "unittest", f"tests.{uji[:-3]}"], cwd=d, capture_output=True, text=True)
+            for u in uji:
+                shutil.copy(ROOT / "tests" / u, d / "tests")
+            if skrip:
+                shutil.copy(ROOT / skrip, d)
+                self.assertEqual(jalankan(d, skrip), jalankan(ROOT, skrip))
+            r = subprocess.run([sys.executable, "-m", "unittest", *[f"tests.{u[:-3]}" for u in uji]],
+                               cwd=d, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_bab06(self):
-        self.cek("bab06", "bab6_praktik.py", "test_block.py")
+        self.cek("bab06", "bab6_praktik.py", ["test_block.py"])
 
     def test_bab07(self):
-        self.cek("bab07", "bab7_praktik.py", "test_blockchain.py")
+        self.cek("bab07", "bab7_praktik.py", ["test_block.py", "test_blockchain.py"])
+
+    def test_bab08(self):
+        self.cek("bab08", "bab8_praktik.py", ["test_blockchain.py", "test_penelusuran.py"],
+                 ("rantai_demo.py", "explorer.py", "templates"))
+
+    def test_bab09(self):
+        # bab9_praktik.py butuh 1-2 menit; cukup uji otomatisnya
+        self.cek("bab09", None, ["test_blockchain.py", "test_penelusuran.py", "test_konsensus.py"],
+                 ("rantai_demo.py", "explorer.py", "templates"))
 
 
 if __name__ == "__main__":
