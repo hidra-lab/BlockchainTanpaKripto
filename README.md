@@ -13,7 +13,7 @@ git checkout bab-18     # kode sampai akhir Bab 18
 git checkout main       # versi terakhir (Bab 26)
 ```
 
-Kode Bab 3–12 ada di tag `bab-12`; laboratorium Bab 1 dan 2 ditambahkan kemudian dan ada di `main`.
+Kode Bab 3–12 ada di tag `bab-12`; isi paket persis seperti di akhir Bab 6 dan 7 ada di folder `tahap/`; laboratorium Bab 1 dan 2 ditambahkan kemudian dan ada di `main`.
 
 | Bab | Topik | Berkas atau folder |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ forge test
 
 Di versi terakhir (Python 3.13, Foundry 1.5.1, solc 0.8.38):
 
-- `python -m unittest`: 145 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
+- `python -m unittest`: 147 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
 - `forge test`: 157 uji lulus.
 - `uji_bab21.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru.
 
