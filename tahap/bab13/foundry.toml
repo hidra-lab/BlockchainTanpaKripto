@@ -1,0 +1,11 @@
+# Bab 13 - Pengaturan proyek Foundry untuk kontrak BlockchainTanpaKripto
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.39"
+
+[lint]
+# Modifier di bab ini sengaja ditulis langsung agar mudah dibaca pemula.
+# block.timestamp (detik) muat di uint64 sampai ratusan miliar tahun lagi, sehingga konversinya aman.
+exclude_lints = ["unwrapped-modifier-logic", "unsafe-typecast"]

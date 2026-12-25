@@ -48,8 +48,8 @@ Bab 16 dan 18–26 punya skrip uji menyeluruh `uji_babN.py`. Syarat menjalankann
 ## Kebutuhan
 
 - Python 3.10 atau lebih baru (diuji dengan 3.13)
-- [Foundry](https://getfoundry.sh) 1.5 (`forge`, `cast`, `anvil`) untuk Bab 13 ke atas
-- Opsional, sesuai bab: Docker (Bab 11), Node.js (Bab 15), IPFS Kubo (Bab 16), Go dan Hyperledger Fabric (Bab 17)
+- [Foundry](https://getfoundry.sh) 1.11 atau lebih baru (`forge`, `cast`, `anvil`) untuk Bab 12 ke atas; kompiler solc 0.8.39 diunduh otomatis oleh `forge`
+- Opsional, sesuai bab: Docker (Bab 11), Node.js (Bab 15), IPFS Kubo (Bab 16), Go dan Hyperledger Fabric 3.1.6 (Bab 12 dan 17)
 
 ## Memulai
 
@@ -75,11 +75,11 @@ forge test
 
 ## Hasil uji
 
-Di versi terakhir (Python 3.13, Foundry 1.5.1, solc 0.8.38):
+Di versi terakhir (Python 3.13, Foundry 1.11.0, solc 0.8.39, Fabric 3.1.6):
 
-- `python -m unittest`: 147 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
-- `forge test`: 157 uji lulus.
-- `uji_bab21.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru.
+- `python -m unittest`: 150 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
+- `forge test`: 156 uji lulus.
+- `uji_bab21.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru (terakhir diperiksa dengan Foundry 1.5.1).
 
 ## Catatan
 
