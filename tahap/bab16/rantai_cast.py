@@ -1,0 +1,48 @@
+"""Bab 16 - Pembantu kecil untuk memanggil kontrak lewat `cast` (Foundry) dari Python.
+
+Kunci di bawah adalah kunci akun uji Anvil yang dimuat di dokumentasi publik.
+JANGAN pernah memakai kunci ini, atau menulis kunci privat di kode, untuk jaringan sungguhan."""
+import json
+import subprocess
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parent
+RPC = "http://127.0.0.1:8545"
+KUNCI_ANVIL = {
+    0: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",  # pemilik konsorsium
+    1: "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",  # kampus penerbit
+    2: "0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a",  # perusahaan pemeriksa
+    3: "0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6",  # node oracle A
+    4: "0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a",  # node oracle B
+    5: "0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba",  # node oracle C
+}
+
+
+def alamat(skrip="DeployBab16"):
+    """Alamat kontrak dari hasil `forge script <skrip> --broadcast` terakhir."""
+    berkas = AKAR / f"kontrak/broadcast/{skrip}.s.sol/31337/run-latest.json"
+    if not berkas.exists():
+        raise SystemExit(f"Kontrak belum dipasang: jalankan skrip {skrip} lebih dulu.")
+    data = json.loads(berkas.read_text())
+    return {tx["contractName"]: tx["contractAddress"]
+            for tx in data["transactions"] if tx["transactionType"] == "CREATE"}
+
+
+def cast(*argumen, rpc=True):
+    """Menjalankan `cast ...` dan mengembalikan keluarannya sebagai teks.
+    rpc=False untuk perintah yang tidak butuh node, misalnya `cast keccak`."""
+    hasil = subprocess.run(["cast", *argumen, *(["--rpc-url", RPC] if rpc else [])], capture_output=True, text=True)
+    if hasil.returncode != 0:
+        raise RuntimeError(hasil.stderr.strip().splitlines()[-1])
+    return hasil.stdout.strip()
+
+
+def kirim(akun, kontrak, fungsi, *argumen):
+    """Mengirim transaksi dari akun Anvil ke-`akun` dan mengembalikan receipt (dict)."""
+    keluaran = cast("send", kontrak, fungsi, *map(str, argumen), "--private-key", KUNCI_ANVIL[akun], "--json")
+    return json.loads(keluaran)
+
+
+def panggil(kontrak, fungsi, *argumen):
+    """Memanggil fungsi view; hasilnya teks seperti yang dicetak `cast call`."""
+    return cast("call", kontrak, fungsi, *map(str, argumen))

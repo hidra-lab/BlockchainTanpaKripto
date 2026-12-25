@@ -49,7 +49,7 @@ Bab 16 dan 18–26 punya skrip uji menyeluruh `uji_babN.py`. Syarat menjalankann
 
 - Python 3.10 atau lebih baru (diuji dengan 3.13)
 - [Foundry](https://getfoundry.sh) 1.11 atau lebih baru (`forge`, `cast`, `anvil`) untuk Bab 12 ke atas; kompiler solc 0.8.39 diunduh otomatis oleh `forge`
-- Opsional, sesuai bab: Docker (Bab 11), Node.js (Bab 15), IPFS Kubo (Bab 16), Go dan Hyperledger Fabric 3.1.6 (Bab 12 dan 17)
+- Opsional, sesuai bab: Docker (Bab 11), Node.js 22 dan ethers.js 6.18.0 (Bab 15), IPFS Kubo 0.43.2 (Bab 16), Go 1.27 dan Hyperledger Fabric 3.1.6 (Bab 12 dan 17; chaincode memakai fabric-contract-api-go 2.2.4)
 
 ## Memulai
 
