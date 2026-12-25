@@ -1,4 +1,4 @@
-"""Memastikan kode per tahap (tahap/bab06 sampai bab09) sama hasilnya dengan versi terakhir."""
+"""Memastikan kode per tahap (tahap/bab06 sampai bab10) sama hasilnya dengan versi terakhir."""
 import re
 import shutil
 import subprocess
@@ -49,6 +49,10 @@ class TestTahap(unittest.TestCase):
         # bab9_praktik.py butuh 1-2 menit; cukup uji otomatisnya
         self.cek("bab09", None, ["test_blockchain.py", "test_penelusuran.py", "test_konsensus.py"],
                  ("rantai_demo.py", "explorer.py", "templates"))
+
+    def test_bab10(self):
+        # tanda tangan ECDSA acak, sehingga keluaran skrip tidak dibandingkan baris per baris
+        self.cek("bab10", None, ["test_konsensus.py", "test_identitas.py"])
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ git checkout bab-18     # kode sampai akhir Bab 18
 git checkout main       # versi terakhir (Bab 26)
 ```
 
-Kode Bab 3–12 ada di tag `bab-12`; isi paket persis seperti di akhir Bab 6 sampai 9 ada di folder `tahap/`; laboratorium Bab 1 dan 2 ditambahkan kemudian dan ada di `main`.
+Kode Bab 3–12 ada di tag `bab-12`; isi paket persis seperti di akhir Bab 6 sampai 10 ada di folder `tahap/`; laboratorium Bab 1 dan 2 ditambahkan kemudian dan ada di `main`.
 
 | Bab | Topik | Berkas atau folder |
 | --- | --- | --- |
