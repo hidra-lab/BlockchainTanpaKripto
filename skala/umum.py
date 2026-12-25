@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from rantai_cast import AKAR, KUNCI_ANVIL  # noqa: E402
+from rantai_cast import AKAR, KUNCI_ANVIL, pesan_galat  # noqa: E402
 
 RANTAI = {  # nama: (alamat RPC, chain id)
     "A": ("http://127.0.0.1:8545", 31337),
@@ -25,8 +25,7 @@ def cast_di(rantai, *argumen):
     rpc_url = ["--rpc-url", RANTAI[rantai][0]] if rantai else []
     hasil = subprocess.run(["cast", *argumen, *rpc_url], capture_output=True, text=True)
     if hasil.returncode != 0:
-        pesan = hasil.stderr.strip().splitlines()
-        raise RuntimeError(pesan[-1] if pesan else "cast gagal")
+        raise RuntimeError(pesan_galat(hasil))  # Foundry 1.11: galat --json ada di stdout (Bab 18)
     return hasil.stdout.strip()
 
 
