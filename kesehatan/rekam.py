@@ -73,8 +73,8 @@ def jejak(args):
         if not jenis.startswith("Izin") and entri["topics"][2] != pasien_topik:
             continue
         pihak = nama_dari_alamat("0x" + entri["topics"][2 if jenis.startswith("Izin") else 3][-40:])
-        blok = json.loads(cast("block", entri["blockNumber"], "--json"))
-        waktu = datetime.fromtimestamp(int(blok["timestamp"], 16), timezone.utc).strftime("%Y-%m-%d %H:%M")
+        detik = int(cast("block", entri["blockNumber"], "--field", "timestamp"))
+        waktu = datetime.fromtimestamp(detik, timezone.utc).strftime("%Y-%m-%d %H:%M")
         if jenis == "IzinDiberikan":
             kategori, sampai, tulis = cast("decode-abi", "f()(uint8,uint64,bool)", entri["data"], rpc=False).splitlines()
             ket = f"{kategori_teks(int(kategori))}, {'tulis' if tulis == 'true' else 'baca'}"

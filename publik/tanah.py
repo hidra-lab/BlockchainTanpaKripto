@@ -89,8 +89,8 @@ def lihat(args):
         if isi[0].strip('"') != args.nib:
             continue
         pihak = [nama_dari_alamat("0x" + t[-40:], PIHAK) for t in entri["topics"][1:]]
-        blok = json.loads(cast("block", entri["blockNumber"], "--json"))
-        waktu = datetime.fromtimestamp(int(blok["timestamp"], 16), timezone.utc).strftime("%Y-%m-%d %H:%M")
+        detik = int(cast("block", entri["blockNumber"], "--field", "timestamp"))
+        waktu = datetime.fromtimestamp(detik, timezone.utc).strftime("%Y-%m-%d %H:%M")
         print(f"    {waktu}  {jenis:18} {' -> '.join(pihak)}")
 
 
