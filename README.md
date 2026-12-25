@@ -79,7 +79,7 @@ Di versi terakhir (Python 3.13, Foundry 1.11.0, solc 0.8.39, Fabric 3.1.6):
 
 - `python -m unittest`: 150 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
 - `forge test`: 156 uji lulus.
-- `uji_bab21.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru (terakhir diperiksa dengan Foundry 1.5.1).
+- `uji_bab16.py` dan `uji_bab18.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru (terakhir diperiksa dengan Foundry 1.11.0).
 
 ## Catatan
 
