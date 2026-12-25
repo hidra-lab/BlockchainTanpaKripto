@@ -13,11 +13,12 @@ git checkout bab-18     # kode sampai akhir Bab 18
 git checkout main       # versi terakhir (Bab 26)
 ```
 
-Bab 2 berisi konsep, tanpa kode. Kode Bab 3–12 ada di tag `bab-12`; laboratorium Bab 1 ditambahkan kemudian dan ada di `main`.
+Kode Bab 3–12 ada di tag `bab-12`; laboratorium Bab 1 dan 2 ditambahkan kemudian dan ada di `main`.
 
 | Bab | Topik | Berkas atau folder |
 | --- | --- | --- |
 | 1 | Buku besar bersama dan uji "perlukah blockchain?" (hanya pustaka bawaan Python) | `bab1_praktik.py` |
+| 2 | Tur istilah: blok, *mining*, *state*, *Merkle root*, PBFT, *on-chain*/*off-chain* (hanya pustaka bawaan) | `bab2_praktik.py` |
 | 3 | Kriptografi: hash, tanda tangan digital, Merkle tree | `bab3_praktik.py`, `blockchaintanpakripto/merkle.py`, `blockchaintanpakripto/crypto_utils.py` |
 | 4 | Cara kerja blockchain dan simulasi penyerang | `bab4_praktik.py`, `blockchaintanpakripto/serangan.py` |
 | 5 | Menyiapkan lingkungan | `cek_lingkungan.py`, `requirements.txt` |
@@ -76,7 +77,7 @@ forge test
 
 Di versi terakhir (Python 3.13, Foundry 1.5.1, solc 0.8.38):
 
-- `python -m unittest`: 141 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
+- `python -m unittest`: 145 uji, semuanya lulus; satu uji dilewati bila IPFS Kubo tidak terpasang. Dua uji di `tests/test_publik.py` membutuhkan `cast` dari Foundry.
 - `forge test`: 157 uji lulus.
 - `uji_bab21.py` sampai `uji_bab26.py`: semua pemeriksaan lulus dengan Anvil baru.
 
