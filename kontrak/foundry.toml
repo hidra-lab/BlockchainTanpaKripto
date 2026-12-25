@@ -20,4 +20,6 @@ fail_on_revert = false
 # Modifier ditulis langsung agar mudah dibaca; nama `pemilik` dipertahankan
 # walau immutable, agar fungsi baca pemilik() sama dengan versi sebelumnya.
 # Bab 16: keccak256 ditulis biasa, bukan assembly, karena keterbacaan lebih penting di buku ini.
-exclude_lints = ["unwrapped-modifier-logic", "screaming-snake-case-immutable", "asm-keccak256"]
+# uint64(block.timestamp) aman: detik Unix muat di uint64 ratusan miliar tahun.
+# Revert di dalam loop disengaja: satu ijazah gagal, seluruh batch batal.
+exclude_lints = ["unwrapped-modifier-logic", "screaming-snake-case-immutable", "unsafe-typecast", "require-revert-in-loop", "asm-keccak256"]
