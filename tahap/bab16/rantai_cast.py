@@ -33,8 +33,17 @@ def cast(*argumen, rpc=True):
     rpc=False untuk perintah yang tidak butuh node, misalnya `cast keccak`."""
     hasil = subprocess.run(["cast", *argumen, *(["--rpc-url", RPC] if rpc else [])], capture_output=True, text=True)
     if hasil.returncode != 0:
-        raise RuntimeError(hasil.stderr.strip().splitlines()[-1])
+        raise RuntimeError(pesan_galat(hasil))
     return hasil.stdout.strip()
+
+
+def pesan_galat(hasil):
+    """Pesan galat `cast`. Dengan --json, Foundry 1.11 menulis galat sebagai JSON di stdout."""
+    try:
+        return json.loads(hasil.stdout)["errors"][0]["message"]
+    except (ValueError, KeyError, IndexError, TypeError):
+        baris = (hasil.stderr or hasil.stdout).strip().splitlines()
+        return baris[-1] if baris else f"cast gagal (kode keluar {hasil.returncode})"
 
 
 def kirim(akun, kontrak, fungsi, *argumen):
