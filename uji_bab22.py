@@ -2,10 +2,10 @@
 
 Syarat: Anvil baru berjalan, keamanan/alamat.json dan keamanan/rahasia sudah dihapus (Langkah 12).
 Jalankan dari folder proyek: python uji_bab22.py"""
-import json
 import subprocess
 import sys
 
+from keamanan.umum import dompet_baru
 from rantai_cast import cast
 
 gagal = 0
@@ -71,7 +71,7 @@ jalankan(M, "setujui", "rektor", "0")
 kode, _ = jalankan(M, "jalankan", "rektor", "0")
 _, out = jalankan(M, "status")
 periksa("dua dari tiga menerbitkan sertifikat", kode == 0 and "SERT-2026-001  sidik jari" in out)
-baru = json.loads(cast("wallet", "new", "--json", rpc=False))[0]
+baru = dompet_baru()[0]
 jalankan("keamanan/shamir.py", "bagi", baru["private_key"])
 _, out = jalankan("keamanan/shamir.py", "gabung", *[f"keamanan/rahasia/pecahan/pecahan-{i}.txt" for i in (2, 4, 5)])
 periksa("tiga pecahan Shamir memulihkan kunci baru", baru["address"] in out)

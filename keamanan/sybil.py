@@ -6,13 +6,12 @@
   python keamanan/sybil.py hasil terbuka
 Ganti `terbuka` dengan `tertutup` untuk survei yang pesertanya didaftarkan penyelenggara."""
 import argparse
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from keamanan.umum import alamat_akun, angka, isi_saldo, kirim_kunci, kirim_sebagai, kontrak, pasang  # noqa: E402
-from rantai_cast import cast, panggil  # noqa: E402
+from keamanan.umum import alamat_akun, angka, dompet_baru, isi_saldo, kirim_kunci, kirim_sebagai, kontrak, pasang  # noqa: E402
+from rantai_cast import panggil  # noqa: E402
 
 OPSI = ["Perpanjang jam perpustakaan", "Tambah ruang belajar", "Tambah lahan parkir"]
 JUJUR = {"responden1": 0, "responden2": 0, "responden3": 0, "responden4": 1, "responden5": 1}
@@ -40,7 +39,7 @@ def jujur(args):
 
 
 def serang(args):
-    dompet = json.loads(cast("wallet", "new", "--number", str(args.identitas), "--json", rpc=False))
+    dompet = dompet_baru(args.identitas)
     print(f"Penyerang membuat {len(dompet)} alamat baru dengan satu perintah, misalnya {dompet[0]['address']}")
     berhasil = 0
     for d in dompet:

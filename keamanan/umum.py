@@ -75,6 +75,13 @@ def kirim_sebagai(siapa, label, fungsi, *argumen):
     return kirim_kunci(KUNCI_ANVIL[AKUN[siapa][0]], kontrak(label), fungsi, *argumen)
 
 
+def dompet_baru(jumlah=1):
+    """Daftar dompet baru dari `cast wallet new --json`, masing-masing berisi address dan private_key.
+    Foundry 1.11 membungkus hasilnya: {"schema_version": 1, "success": true, "data": [...]}."""
+    hasil = json.loads(cast("wallet", "new", "--number", str(jumlah), "--json", rpc=False))
+    return hasil["data"] if isinstance(hasil, dict) else hasil
+
+
 def isi_saldo(alamat):
     """Khusus Anvil: memberi saldo uji agar alamat baru bisa membayar biaya transaksi."""
     cast("rpc", "anvil_setBalance", alamat, hex(10**18))
